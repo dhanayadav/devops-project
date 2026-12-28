@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
       - name: devops-app
-        image: devops-app:{{ .Values.tag }}
+        image: ghcr.io/dhanayadav/devops-project:{{ .Values.tag }}
         ports:
         - containerPort: 5000
         readinessProbe:
