@@ -2,19 +2,30 @@ name: CI
 on:
   push:
     branches: [main]
+    paths: [app.py, requirements.txt, Dockerfile, .github/workflows/ci.yml]
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/dhanayadav/devops-project
     steps:
       - uses: actions/checkout@v6
       - name: Log in to registry
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-      - name: Build image
-        run: docker build --label org.opencontainers.image.source=https://github.com/${{ github.repository }} -t ghcr.io/dhanayadav/devops-project:${{ github.sha }} .
-      - name: Push image
-        run: docker push ghcr.io/dhanayadav/devops-project:${{ github.sha }}
+      - name: Build and push
+        run: |
+          docker build --label org.opencontainers.image.source=https://github.com/${{ github.repository }} -t $IMAGE:${{ github.sha }} .
+          docker push $IMAGE:${{ github.sha }}
+      - name: Update image tag
+        run: |
+          sed -i 's/^tag: .*/tag: "${{ github.sha }}"/' chart/values.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Deploy ${{ github.sha }}"
+          git pull --rebase
+          git push
