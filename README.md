@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 ## Tools
-Python, Flask, Docker, Kubernetes (kind), Helm, GitHub Actions, GHCR, Argo CD
+Python, Flask, Docker, Kubernetes (kind), Helm, GitHub Actions, GHCR, Argo CD, Prometheus, Grafana
 
 ## Run it
 1. Create a cluster: `kind create cluster --name devops`
@@ -26,5 +26,5 @@ Python, Flask, Docker, Kubernetes (kind), Helm, GitHub Actions, GHCR, Argo CD
 - Fixed a registry "denied" error when pushing from CI
 - Fixed cluster timeouts by giving WSL more memory
 
-## Next steps
-Monitoring with Prometheus and Grafana
+## Monitoring
+Installed Prometheus and Grafana with the kube-prometheus-stack Helm chart to track CPU, memory and network usage of the app pods.
