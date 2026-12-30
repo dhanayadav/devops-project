@@ -28,3 +28,7 @@ Python, Flask, Docker, Kubernetes (kind), Helm, GitHub Actions, GHCR, Argo CD, P
 
 ## Monitoring
 Installed Prometheus and Grafana with the kube-prometheus-stack Helm chart to track CPU, memory and network usage of the app pods.
+<img width="1803" height="820" alt="Screenshot 2026-12-30 120906" src="https://github.com/user-attachments/assets/08a6e586-bc20-42ed-b044-8e512d68dd65" />
+<img width="1851" height="794" alt="Screenshot 2026-12-30 120928" src="https://github.com/user-attachments/assets/a0b82101-6283-41b9-9ef7-d845875fe07c" />
+
+
